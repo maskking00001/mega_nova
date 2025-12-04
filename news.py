@@ -1,6 +1,6 @@
 from google import genai
 
-API_KEY = "AIzaSyAZFX2Dr9InRpDwX8KaiDDq-ds_R4VB-VQ"
+API_KEY = ""
 
 client = genai.Client(api_key=API_KEY)
 

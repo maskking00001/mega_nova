@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nova Voice Assistant</title>
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+        
+        input {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        
+        pre {
+            background: #eee;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <h2>Nova Voice Assistant</h2>
+            <input type="text" id="commandInput"
+                placeholder="Type your command here...">
+            <button onclick="sendCommand()">Send</button>
+            <pre id="output"></pre>
+        </div>
+
+        <script>
+        async function sendCommand() {
+            const command = document.getElementById('commandInput').value;
+            const response = await fetch('/command', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    command
+                })
+            });
+            const data = await response.json();
+            document.getElementById('output').innerText = data.response;
+        }
+    </script>
+    </body>
+
+</html>
